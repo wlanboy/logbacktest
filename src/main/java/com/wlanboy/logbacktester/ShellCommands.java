@@ -2,20 +2,22 @@ package com.wlanboy.logbacktester;
 
 import java.util.logging.Logger;
 
-import org.springframework.shell.standard.ShellComponent;
-import org.springframework.shell.standard.ShellMethod;
-import org.springframework.shell.standard.ShellOption;
+import org.springframework.shell.core.command.annotation.Command;
+import org.springframework.shell.core.command.annotation.EnableCommand;
+import org.springframework.shell.core.command.annotation.Option;
+import org.springframework.stereotype.Component;
 
-@ShellComponent
+@Component
+@EnableCommand
 public class ShellCommands {
-    
+
     private static final Logger logger = Logger.getLogger(ShellCommands.class.getCanonicalName());
 
-    @ShellMethod("Log a String")
+    @Command(name = "log", description = "Log a String")
     public String log(
-      @ShellOption(defaultValue = "Hello") String logtext
+      @Option(defaultValue = "Hello") String logtext
     ) {
       logger.info(logtext);
       return logtext;
-    }    
+    }
 }
