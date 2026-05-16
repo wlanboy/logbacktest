@@ -36,26 +36,34 @@
         </encoder>
     </appender>
 
-     <appender name="elk" class="net.logstash.logback.appender.LogstashTcpSocketAppender">
-        <destination>${LOGSTASH_URL}</destination>
-        <encoder class="net.logstash.logback.encoder.LoggingEventCompositeJsonEncoder">
-            <providers>
-                <timestamp>
-                    <timeZone>UTC</timeZone>
-                </timestamp>
-                <pattern>
-                    <pattern>${JSON_ENCODER_PATTERN}</pattern>
-                </pattern>
-                <logstashMarkers/>
-                <stackTrace/>
-            </providers>
-        </encoder>
-    </appender>
- 
-    <root level="INFO">
-    <appender-ref ref="elk"/>
-    <appender-ref ref="localfile"/>
-    </root>
+    <if condition='isDefined("LOGSTASH")'>
+        <then>
+            <appender name="elk" class="net.logstash.logback.appender.LogstashTcpSocketAppender">
+                <destination>${LOGSTASH_URL}</destination>
+                <encoder class="net.logstash.logback.encoder.LoggingEventCompositeJsonEncoder">
+                    <providers>
+                        <timestamp>
+                            <timeZone>UTC</timeZone>
+                        </timestamp>
+                        <pattern>
+                            <pattern>${JSON_ENCODER_PATTERN}</pattern>
+                        </pattern>
+                        <logstashMarkers/>
+                        <stackTrace/>
+                    </providers>
+                </encoder>
+            </appender>
+            <root level="INFO">
+                <appender-ref ref="elk"/>
+                <appender-ref ref="localfile"/>
+            </root>
+        </then>
+        <else>
+            <root level="INFO">
+                <appender-ref ref="localfile"/>
+            </root>
+        </else>
+    </if>
 </configuration>
 
  
