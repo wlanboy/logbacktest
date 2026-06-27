@@ -13,3 +13,4 @@ buildNumber.properties
 logbacktester.log
 .settings/
 spring-shell.log
+.vscode/
